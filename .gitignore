@@ -1,0 +1,9 @@
+waste_env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyd
+*.dll
+*.keras
+*.h5

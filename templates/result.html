@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="card">
+    <h2>Prediction Result</h2>
+
+    <img src="/static/{{ image_file }}" alt="Uploaded Image" width="300">
+
+    <h1>{{ predicted_class }}</h1>
+    <p>Confidence: {{ confidence }}%</p>
+
+    <!-- <h3>All Predictions:</h3>
+    <ul>
+    {% for pred in debug_preds %}
+        <li>{{ pred }}</li>
+    {% endfor %}
+    </ul> -->
+
+    <a href="/" class="retry-btn">Try Another Image</a>
+</div>
+</body>
+</html>

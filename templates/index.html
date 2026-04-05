@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Waste Classification System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="card">
+    <h2>Waste Classification System</h2>
+    <p>Upload an image to detect the waste category</p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data" id="uploadForm">
+        <div class="upload-container">
+            <!-- Column 1: File Chooser -->
+            <div class="upload-column">
+                <div class="upload-box file-chooser-box">
+                    <label for="fileInput" class="file-label">
+                        📁 Choose File
+                    </label>
+                    <input type="file" id="fileInput" name="image" accept="image/*" required style="display: none;">
+                    <p id="fileName" class="file-name">No file chosen</p>
+                </div>
+            </div>
+
+            <!-- Column 2: Drag & Drop -->
+            <div class="upload-column">
+                <div class="upload-box drag-drop-box" id="dragDropBox">
+                    <p class="drag-text">📤 Drag & Drop</p>
+                    <p class="drag-subtext">Drop your image here</p>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Predict Waste Type</button>
+    </form>
+</div>
+
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const dragDropBox = document.getElementById('dragDropBox');
+    const uploadForm = document.getElementById('uploadForm');
+
+    // File chooser
+    fileInput.addEventListener('change', function(e) {
+        if (this.files.length > 0) {
+            fileName.textContent = this.files[0].name;
+            dragDropBox.style.opacity = '0.6';
+        } else {
+            fileName.textContent = 'No file chosen';
+            dragDropBox.style.opacity = '1';
+        }
+    });
+
+    // Drag and drop
+    dragDropBox.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.style.backgroundColor = '#e3f2fd';
+        this.style.borderColor = '#1976d2';
+    });
+
+    dragDropBox.addEventListener('dragleave', function(e) {
+        this.style.backgroundColor = '#f5f5f5';
+        this.style.borderColor = '#ddd';
+    });
+
+    dragDropBox.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.style.backgroundColor = '#f5f5f5';
+        this.style.borderColor = '#ddd';
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileInput.files = files;
+            fileName.textContent = files[0].name;
+            dragDropBox.style.opacity = '0.6';
+        }
+    });
+
+    // Prevent default drag behavior
+    document.addEventListener('dragover', function(e) {
+        e.preventDefault();
+    });
+
+    document.addEventListener('drop', function(e) {
+        e.preventDefault();
+    });
+</script>
+</body>
+</html>
